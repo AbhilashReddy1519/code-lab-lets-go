@@ -7,8 +7,6 @@ type Todo = {
   status: boolean
 }
 
-
-
 export default function Home() {
 
   const [Todos, setTodos] = useState<Todo[]>([]);
