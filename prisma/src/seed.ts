@@ -8,29 +8,46 @@ const adapter = new PrismaBetterSqlite3({
 const prisma = new PrismaClient({adapter});
 
 async function main() {
-  await prisma.product.create({
-    data: {
-      name: "MacBook Pro",
-      price: 150000,
-      stock: 5,
-    }
-  });
-  await prisma.product.create({
-    data: {
-      name: "IPhone 16",
-      price: 80000,
-      stock: 10,
-    }
-  });
-  await prisma.product.create({
-    data: {
-      name: "AirPods Pro",
-      price: 30000,
-      stock: 20,
-    }
-  });
+	// Delete existing data (order matters because of foreign keys)
+	await prisma.payment.deleteMany();
+	await prisma.order.deleteMany();
+	await prisma.product.deleteMany();
+	await prisma.user.deleteMany();
 
-  console.log("Products inserted Successfully");
+	// Create one user
+	const user = await prisma.user.create({
+		data: {
+      id: 1,
+			name: "Abhilash",
+		},
+	});
+
+	// Create products
+	await prisma.product.createMany({
+		data: [
+			{
+        id: 1,
+				name: "MacBook Pro",
+				price: 150000,
+				stock: 5,
+			},
+			{
+        id: 2,
+				name: "iPhone 16",
+				price: 80000,
+				stock: 10,
+			},
+			{
+        id: 3,
+				name: "AirPods Pro",
+				price: 25000,
+				stock: 20,
+			},
+		],
+	});
+
+	console.log("Seed complete");
+	console.log(user);
 }
 
 main()
